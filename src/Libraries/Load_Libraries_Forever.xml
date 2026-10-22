@@ -1,0 +1,13 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\FrameXML\UI.xsd">
+  <Script file="LibStub\LibStub.lua"/>
+  <!-- Disabled: the API is present on Forever, but ProgressWeightData is scraped
+       from retail quests, so none of its weights match Forever's quest IDs.
+       QuestInfo already nil-guards addon.LOP.
+    <Script file="LibObjectiveProgress-1.0\LibObjectiveProgress-1.0.lua"/>
+    <Script file="LibObjectiveProgress-1.0\ProgressWeightData.lua"/>
+  -->
+  <Include file="MBLib\MBLib.xml"/>
+  <Include file="MBLib\OptModules\Fonts\Fonts.xml"/>
+</Ui>

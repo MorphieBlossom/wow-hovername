@@ -1,8 +1,14 @@
 # <img src="https://raw.githubusercontent.com/MorphieBlossom/wow-hovername/refs/heads/main/media/hovername-icon.png" width="50" height="50"> HoverName
 
-### Version 12.1.5.0 - available for World of Warcraft ![Version](https://img.shields.io/badge/version-12.1.5-blue)
+### Version 12.1.5.1 - available for World of Warcraft ![Version](https://img.shields.io/badge/version-12.1.5-blue)
 
 👉 View the [changelog here](https://raw.githubusercontent.com/MorphieBlossom/wow-hovername/master/CHANGELOG.md)
+
+---
+
+### Version 1.60.1.0 - available for World of Warcraft - Forever ![Version](https://img.shields.io/badge/version-1.60.1-blue)
+
+👉 View the [changelog here](https://raw.githubusercontent.com/MorphieBlossom/wow-hovername/master/CHANGELOG_Forever.md)
 
 ---
 

@@ -2,6 +2,16 @@ local _, addon = ...
 
 addon.MBLib.Changelog:Set({
   {
+    version = "12.1.5.1",
+    date = "2026-10-22",
+    notify = false,
+    categories = {
+      ["New"] = {
+        "Added a build for World of Warcraft - Forever (game version 1.60.1).",
+      },
+    },
+  },
+  {
     version = "12.1.5.0",
     date = "2026-10-14",
     notify = false,

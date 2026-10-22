@@ -1,6 +1,6 @@
 ## Interface: 120105
-## Version: 12.1.5.0
-## X-Date: 2026-10-14
+## Version: 12.1.5.1
+## X-Date: 2026-10-22
 
 ## Title: HoverName
 ## Author: MorphieBlossom (Morphenia AD-EU)
@@ -22,9 +22,12 @@
 
 Libraries\Load_Libraries.xml
 Init.lua
+# DungeonInfo loads before Settings on purpose: the Mythic+ settings group is
+# gated on addon.DungeonInfo existing, and the flavors without keystones
+# (TBC / Mists / Forever) simply leave the module out of their TOC.
+Modules\DungeonInfo.lua
 Modules\Settings.lua
 Modules\Changelog.lua
 Modules\UnitInfo.lua
 Modules\QuestInfo.lua
-Modules\DungeonInfo.lua
 Modules\HoverName.lua

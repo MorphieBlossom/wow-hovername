@@ -1,0 +1,35 @@
+## Interface: 16001
+## Version: 1.60.1.0
+## X-Date: 2026-10-22
+
+## Title: HoverName
+## Author: MorphieBlossom (Morphenia AD-EU)
+## Notes: Addon that shows the names of players and NPC's if you hover over them
+## Category: User Interface
+## SavedVariables: HoverNameData
+## IconTexture: Interface\AddOns\HoverName\Media\hovername-icon.png
+
+## X-Flavor: forever
+## X-Expansion: Forever
+## X-Github: https://github.com/MorphieBlossom/wow-hovername
+## X-Curse-Project-ID: 1071886
+## X-CurseForge: https://www.curseforge.com/wow/addons/hovername
+## X-Wago-ID: BNBe9xGx
+## X-Wago: https://addons.wago.io/addons/hovername
+
+## X-PrevAuthor1: Nightcracker
+## X-PrevAuthor2: Narfi (DieAldor-EU)
+
+# Forever runs on the mainline (Midnight 12.1.5) engine, so this build keeps the
+# retail module set and the retail library loader behaviour. Two things differ:
+#   - DungeonInfo is omitted. Forever has no keystones, but it DOES expose the
+#     C_ChallengeMode / C_ScenarioInfo namespaces, so the usual "if the API
+#     exists" detection would wrongly surface the Mythic+ options group.
+#   - LibObjectiveProgress is omitted (see Load_Libraries_Forever.xml).
+Libraries\Load_Libraries_Forever.xml
+Init.lua
+Modules\Settings.lua
+Modules\Changelog.lua
+Modules\UnitInfo.lua
+Modules\QuestInfo.lua
+Modules\HoverName.lua

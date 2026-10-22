@@ -9,7 +9,8 @@ name: Upload release to CurseForge
 # per-addon config lives in the TOC files:
 #   * The release tag's major (first number) picks the flavor via
 #     FLAVOR_BY_MAJOR (each expansion has its own "_Suffix" TOC; the current
-#     live Retail expansion, 12, uses the base no-suffix TOC).
+#     live Retail expansion, 12, uses the base no-suffix TOC). Where a major
+#     is ambiguous, FLAVOR_BY_MAJOR_MINOR resolves it first.
 #   * That flavor's TOC provides the CurseForge project id (X-Curse-Project-ID)
 #     and its `## Interface:` line lists the exact patches to tag on CurseForge.
 # An addon that doesn't ship a flavor simply has no TOC for it, so that major
@@ -57,6 +58,14 @@ jobs:
           # expansion (12) uses the base no-suffix TOC. An addon only ships TOCs
           # for the flavors it targets; other majors resolve to a TOC it lacks
           # and are never released under. Add major 14+ when a new one ships.
+          # Checked before FLAVOR_BY_MAJOR, for majors that host more than one
+          # product. Forever (Classic+) reports major 1 just like Classic
+          # Vanilla, but sits at 1.60.x against Vanilla's 1.15.x -- and unlike
+          # Vanilla it runs on the mainline engine, so it gets its own TOC.
+          declare -A FLAVOR_BY_MAJOR_MINOR=(
+            [1.60]="_Forever"    # World of Warcraft: Forever (interface 16001)
+          )
+
           declare -A FLAVOR_BY_MAJOR=(
             [1]="_Classic"       # Classic (Vanilla)
             [2]="_TBC"           # The Burning Crusade
@@ -77,8 +86,13 @@ jobs:
           BASE_TOC="$(ls src/*.toc | grep -vE '/[^/]*_[^/]*\.toc$' | head -1)"
           PROJECT="$(basename "$BASE_TOC" .toc)"
 
-          tag_major="${TAG#v}"; tag_major="${tag_major%%.*}"
-          suffix="${FLAVOR_BY_MAJOR[$tag_major]-__none__}"
+          tag_ver="${TAG#v}"
+          tag_major="${tag_ver%%.*}"
+          tag_minor="$(echo "$tag_ver" | cut -d. -f2)"
+          suffix="${FLAVOR_BY_MAJOR_MINOR[${tag_major}.${tag_minor}]-__unset__}"
+          if [ "$suffix" = "__unset__" ]; then
+            suffix="${FLAVOR_BY_MAJOR[$tag_major]-__none__}"
+          fi
           if [ "$suffix" = "__none__" ]; then
             echo "::error::No flavor mapped for WoW major '$tag_major' (release tag $TAG). Add it to FLAVOR_BY_MAJOR."; exit 1
           fi

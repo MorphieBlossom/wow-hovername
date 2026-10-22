@@ -315,11 +315,13 @@ addon.MBLib.Settings:Add({
   },
 })
 
--- Mythic+ Enemy Forces settings are retail-only. Gate on the API that backs the
--- feature (added in retail 12.0.5) so the "Mythic+" group never appears on the
--- Classic flavors (TBC / Mists) that lack it. Feature-detection, not a version
--- check, per project convention.
-if C_ScenarioInfo and C_ScenarioInfo.GetUnitCriteriaProgressValues then
+-- Mythic+ Enemy Forces settings only exist where keystones do. Gate on the
+-- module rather than on the API: Forever runs on the mainline engine, so it
+-- exposes C_ChallengeMode / C_ScenarioInfo while having no keystones at all --
+-- an API probe would wrongly surface this group there. Each flavor's TOC
+-- decides by including or omitting Modules\DungeonInfo.lua, which must
+-- therefore load before this file.
+if addon.DungeonInfo then
   addon.MBLib.Settings:Add({
     {
       Key = "MythicPlus_ShowForces",
