@@ -1,6 +1,6 @@
-## Interface: 16001
-## Version: 1.60.1.0
-## X-Date: 2026-10-22
+## Interface: 16001, 16002
+## Version: 1.60.1.1
+## X-Date: 2026-12-23
 
 ## Title: HoverName
 ## Author: MorphieBlossom (Morphenia AD-EU)

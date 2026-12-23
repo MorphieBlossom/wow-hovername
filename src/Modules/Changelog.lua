@@ -2,6 +2,16 @@ local _, addon = ...
 
 addon.MBLib.Changelog:Set({
   {
+    version = "12.1.7.0",
+    date = "2026-12-23",
+    notify = false,
+    categories = {
+      ["Version update"] = {
+        "Now supports game versions 12.1.7 and 12.2.0 (dropped 12.1.5).",
+      },
+    },
+  },
+  {
     version = "12.1.5.1",
     date = "2026-10-22",
     notify = false,

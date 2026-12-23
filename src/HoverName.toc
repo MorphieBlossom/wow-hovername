@@ -1,6 +1,6 @@
-## Interface: 120105
-## Version: 12.1.5.1
-## X-Date: 2026-10-22
+## Interface: 120107, 120200
+## Version: 12.1.7.0
+## X-Date: 2026-12-23
 
 ## Title: HoverName
 ## Author: MorphieBlossom (Morphenia AD-EU)

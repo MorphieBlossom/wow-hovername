@@ -1,6 +1,11 @@
 ﻿# Changelog
 All notable changes to this project will be documented in this file.
 ---
+### `12.1.7.0` (2026-12-23)
+**Version update**
+- Now supports game versions 12.1.7 and 12.2.0 (dropped 12.1.5).
+
+---
 ### `12.1.5.1` (2026-10-22)
 **New**
 - Added a build for World of Warcraft - Forever (game version 1.60.1).
